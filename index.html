@@ -69,7 +69,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    button, input {
+    button, input, textarea {
       font-family: inherit;
     }
 
@@ -82,7 +82,8 @@
     }
 
     button:focus-visible,
-    input:focus-visible {
+    input:focus-visible,
+    textarea:focus-visible {
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
@@ -401,7 +402,7 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .service-monogram {
@@ -420,12 +421,70 @@
       user-select: none;
     }
 
+    .service-name-group {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+
     .service-name {
       font-size: 15px;
       font-weight: 600;
       color: var(--text-primary);
       word-break: break-word;
       line-height: 1.4;
+      min-width: 0;
+    }
+
+    .notes-arrow-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-placeholder);
+      background-color: transparent;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease-out),
+                  color 150ms var(--ease-out),
+                  border-color 150ms var(--ease-out),
+                  transform 150ms var(--ease-out);
+    }
+
+    .notes-arrow-btn svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .notes-arrow-btn.has-notes {
+      background-color: var(--bg-ice);
+      border-color: var(--border-ice);
+      color: var(--primary);
+    }
+
+    .notes-arrow-btn:hover {
+      background-color: var(--bg-ice);
+      border-color: var(--border-ice);
+      color: var(--primary);
+    }
+
+    .notes-arrow-btn:active {
+      transform: scale(0.92);
+    }
+
+    .notes-arrow-btn.is-open {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .notes-arrow-btn.is-open svg {
+      transform: rotate(90deg);
     }
 
     .field-cell {
@@ -774,12 +833,29 @@
                   box-shadow 150ms var(--ease-out);
     }
 
+    .form-textarea {
+      width: 100%;
+      min-height: 86px;
+      padding: 10px 13px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      resize: vertical;
+      transition: border-color 150ms var(--ease-out),
+                  background-color 150ms var(--ease-out),
+                  box-shadow 150ms var(--ease-out);
+    }
+
     .form-input-password {
       padding-right: 44px;
       font-family: var(--font-mono);
     }
 
-    .form-input:focus {
+    .form-input:focus,
+    .form-textarea:focus {
       outline: none;
       background-color: var(--bg-surface);
       border-color: var(--primary);
@@ -908,6 +984,194 @@
       display: block;
       font-size: 12.5px;
       color: var(--text-muted);
+    }
+
+    /* Anchored Notes Popover */
+    .notes-popover {
+      position: fixed;
+      z-index: 55;
+      width: 344px;
+      max-width: calc(100vw - 24px);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      animation: modalPop 150ms var(--ease-out);
+    }
+
+    .notes-popover-header {
+      padding: 11px 12px 10px 14px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notes-popover-titles {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notes-popover-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .notes-popover-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .notes-popover-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 140ms var(--ease-out),
+                  border-color 140ms var(--ease-out),
+                  color 140ms var(--ease-out),
+                  transform 110ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover {
+      background-color: var(--bg-ice);
+      border-color: var(--border-ice);
+      color: var(--primary);
+    }
+
+    .mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    .mini-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .mini-btn.is-copied {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .mini-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+
+    .mini-close-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .mini-close-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .notes-popover-body {
+      padding: 12px 14px 14px;
+    }
+
+    .notes-view-scroll {
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .notes-view-text {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    .notes-empty-hint {
+      margin: 0;
+      padding: 6px 0;
+      font-size: 13px;
+      color: var(--text-placeholder);
+      font-style: italic;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 118px;
+      max-height: 240px;
+      padding: 10px 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      resize: vertical;
+      transition: border-color 150ms var(--ease-out),
+                  background-color 150ms var(--ease-out),
+                  box-shadow 150ms var(--ease-out);
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+      background-color: var(--bg-surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .notes-edit-actions {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 13px;
     }
 
     /* Toast Notifications */
@@ -1077,6 +1341,11 @@
         height: 40px;
       }
 
+      .notes-arrow-btn {
+        width: 32px;
+        height: 32px;
+      }
+
       .toast-container {
         right: 16px;
         left: 16px;
@@ -1165,7 +1434,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="search-input" type="search" class="search-input" placeholder="搜尋名稱或帳號..." autocomplete="off" spellcheck="false" aria-label="搜尋名稱或帳號">
+        <input id="search-input" type="search" class="search-input" placeholder="搜尋名稱、帳號或補充資訊..." autocomplete="off" spellcheck="false" aria-label="搜尋名稱、帳號或補充資訊">
         <button id="clear-search-btn" type="button" class="search-clear" title="清除搜尋" aria-label="清除搜尋" hidden="">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1217,19 +1486,21 @@
         </div>
 
         <div class="format-guide">
-          <p class="format-guide-title">TXT 檔案格式說明（每筆固定 3 行，以連續減號分隔）</p>
+          <p class="format-guide-title">TXT 檔案格式說明（至少 3 行，以連續減號分隔）</p>
           <pre class="format-sample">CMD登入時
 AABBCC
 123123
 ---
-Google
+公司管理後台
+網址：https://admin.example.com
+備註：需先開啟 VPN
 example@gmail.com
 abc123456
 ----------
 某個沒有帳號的服務
 
 mypassword123</pre>
-          <p class="format-note">第 1 行：名稱（必填） · 第 2 行：帳號（可留空，請保留空白行） · 第 3 行：密碼（必填）</p>
+          <p class="format-note">第 1 行：名稱（必填） · 中間行：補充資訊（選填，可多行） · 倒數第 2 行：帳號（可留空，請保留空白行） · 最後 1 行：密碼（必填）</p>
         </div>
       </div>
 
@@ -1274,6 +1545,11 @@ mypassword123</pre>
           <div class="form-group">
             <label for="field-name" class="form-label">名稱<span class="form-required">*</span></label>
             <input id="field-name" type="text" class="form-input" placeholder="例如：Google、公司電腦、銀行網銀" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="field-notes" class="form-label">補充資訊<span class="form-optional">（選填，支援多行）</span></label>
+            <textarea id="field-notes" class="form-textarea" placeholder="例如：登入網址、分機號碼、安全提示等補充說明" autocomplete="off"></textarea>
           </div>
 
           <div class="form-group">
@@ -1340,7 +1616,7 @@ mypassword123</pre>
         </button>
       </div>
       <div class="modal-body">
-        <p id="import-mode-desc" class="modal-desc"></p>
+        <p id="import-mode-desc" class="modal-desc">已成功解析 13 筆密碼資料。目前列表已載入 13 筆資料，請選擇匯入方式：</p>
         <div class="import-mode-options">
           <button id="import-append-btn" type="button" class="mode-choice">
             <span class="mode-choice-icon" aria-hidden="true">
@@ -1397,6 +1673,42 @@ mypassword123</pre>
     </div>
   </div>
 
+  <!-- 補充資訊浮動小窗 -->
+  <div id="notes-popover" class="notes-popover" role="dialog" aria-modal="false" aria-labelledby="notes-popover-title" style="left: 327px; top: 520px;" hidden="">
+    <div class="notes-popover-header">
+      <div class="notes-popover-titles">
+        <h3 id="notes-popover-title" class="notes-popover-title">補充資訊</h3>
+        <span id="notes-popover-sub" class="notes-popover-sub"></span>
+      </div>
+      <div class="notes-popover-tools">
+        <button id="notes-copy-btn" type="button" class="mini-btn" title="複製補充資訊" aria-label="複製補充資訊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>複製</span></button>
+        <button id="notes-mode-btn" type="button" class="mini-btn" title="切換編輯模式" aria-label="切換編輯模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg><span>編輯</span></button>
+        <button id="notes-close-btn" type="button" class="mini-close-btn" title="關閉" aria-label="關閉補充資訊">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="notes-popover-body">
+      <div id="notes-view-pane" class="notes-view-scroll">
+        <pre id="notes-view-text" class="notes-view-text"></pre>
+        <p id="notes-empty-hint" class="notes-empty-hint" hidden="">目前沒有補充資訊，點擊上方「編輯」即可新增內容。</p>
+      </div>
+
+      <div id="notes-edit-pane" hidden="">
+        <textarea id="notes-edit-textarea" class="notes-textarea" placeholder="請輸入補充資訊（支援換行分段）..." autocomplete="off"></textarea>
+        <p id="notes-edit-error" class="form-error" hidden=""></p>
+        <div class="notes-edit-actions">
+          <button id="notes-edit-cancel-btn" type="button" class="btn btn-secondary btn-sm">取消</button>
+          <button id="notes-edit-save-btn" type="button" class="btn btn-primary btn-sm">儲存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script id="vault-script">
@@ -1415,6 +1727,10 @@ mypassword123</pre>
       let deletingItemId = null;
       let pendingImportItems = null;
       let formPasswordVisible = false;
+
+      let activeNotesItemId = null;
+      let notesEditMode = false;
+      let notesCopyTimer = null;
 
       // DOM References
       const els = {
@@ -1444,6 +1760,7 @@ mypassword123</pre>
         entryCloseBtn: document.getElementById('entry-close-btn'),
         entryForm: document.getElementById('entry-form'),
         fieldName: document.getElementById('field-name'),
+        fieldNotes: document.getElementById('field-notes'),
         fieldAccount: document.getElementById('field-account'),
         fieldPassword: document.getElementById('field-password'),
         fieldPasswordToggle: document.getElementById('field-password-toggle'),
@@ -1470,7 +1787,22 @@ mypassword123</pre>
         errorModal: document.getElementById('error-modal'),
         errorCloseBtn: document.getElementById('error-close-btn'),
         errorList: document.getElementById('error-list'),
-        errorOkBtn: document.getElementById('error-ok-btn')
+        errorOkBtn: document.getElementById('error-ok-btn'),
+
+        // Notes Popover
+        notesPopover: document.getElementById('notes-popover'),
+        notesPopoverSub: document.getElementById('notes-popover-sub'),
+        notesCopyBtn: document.getElementById('notes-copy-btn'),
+        notesModeBtn: document.getElementById('notes-mode-btn'),
+        notesCloseBtn: document.getElementById('notes-close-btn'),
+        notesViewPane: document.getElementById('notes-view-pane'),
+        notesViewText: document.getElementById('notes-view-text'),
+        notesEmptyHint: document.getElementById('notes-empty-hint'),
+        notesEditPane: document.getElementById('notes-edit-pane'),
+        notesEditTextarea: document.getElementById('notes-edit-textarea'),
+        notesEditError: document.getElementById('notes-edit-error'),
+        notesEditCancelBtn: document.getElementById('notes-edit-cancel-btn'),
+        notesEditSaveBtn: document.getElementById('notes-edit-save-btn')
       };
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1533,6 +1865,9 @@ mypassword123</pre>
           { tag: 'circle', attrs: { cx: '12', cy: '12', r: '10' } },
           { tag: 'line', attrs: { x1: '12', y1: '16', x2: '12', y2: '12' } },
           { tag: 'line', attrs: { x1: '12', y1: '8', x2: '12.01', y2: '8' } }
+        ],
+        chevronRight: [
+          { tag: 'polyline', attrs: { points: '9 18 15 12 9 6' } }
         ]
       };
 
@@ -1573,7 +1908,7 @@ mypassword123</pre>
         }, 2600);
       }
 
-      // Parse TXT following strict 3-line format separated by consecutive hyphens
+      // Parse TXT: line 1 = name, middle lines = notes, second-to-last = account, last = password
       function parseTxtContent(rawText) {
         const cleanText = rawText.replace(/^\uFEFF/, '');
         const normalized = cleanText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
@@ -1638,12 +1973,10 @@ mypassword123</pre>
           };
         }
 
-        // Handle trailing newline(s) at EOF for the very last block only (keep exact 3 lines if length > 3)
+        // Remove single trailing newline empty string at EOF if file ended with newline
         const tailBlock = rawBlocks[rawBlocks.length - 1];
-        if (!tailBlock.endedBySeparator) {
-          while (tailBlock.lines.length > 3 && tailBlock.lines[tailBlock.lines.length - 1].trim() === '') {
-            tailBlock.lines.pop();
-          }
+        if (!tailBlock.endedBySeparator && tailBlock.lines.length > 3 && tailBlock.lines[tailBlock.lines.length - 1] === '') {
+          tailBlock.lines.pop();
         }
 
         const parsedItems = [];
@@ -1658,16 +1991,18 @@ mypassword123</pre>
             continue;
           }
 
-          if (block.lines.length !== 3) {
+          if (block.lines.length < 3) {
             errors.push(
-              '第 ' + entryNo + ' 筆資料（第 ' + block.startLine + ' 行起）：每筆資料必須固定為 3 行（第 1 行名稱、第 2 行帳號、第 3 行密碼），目前偵測到 ' + block.lines.length + ' 行。'
+              '第 ' + entryNo + ' 筆資料（第 ' + block.startLine + ' 行起）：每筆資料至少需要 3 行（第 1 行名稱、倒數第 2 行帳號、最後 1 行密碼），目前僅偵測到 ' + block.lines.length + ' 行。'
             );
             continue;
           }
 
+          const len = block.lines.length;
           const name = block.lines[0].trim();
-          const account = block.lines[1].trim();
-          const password = block.lines[2];
+          const notes = len > 3 ? block.lines.slice(1, len - 2).join('\n') : '';
+          const account = block.lines[len - 2].trim();
+          const password = block.lines[len - 1];
 
           if (name === '') {
             errors.push('第 ' + entryNo + ' 筆資料（第 ' + block.startLine + ' 行）：名稱不可為空白。');
@@ -1675,12 +2010,13 @@ mypassword123</pre>
           }
 
           if (password.trim() === '') {
-            errors.push('第 ' + entryNo + ' 筆資料（第 ' + (block.startLine + 2) + ' 行）：密碼不可為空白。');
+            errors.push('第 ' + entryNo + ' 筆資料（第 ' + (block.startLine + len - 1) + ' 行）：密碼不可為空白。');
             continue;
           }
 
           parsedItems.push({
             name: name,
+            notes: notes,
             account: account,
             password: password
           });
@@ -1718,7 +2054,8 @@ mypassword123</pre>
         return vaultItems.filter(function (item) {
           return (
             item.name.toLowerCase().indexOf(q) !== -1 ||
-            item.account.toLowerCase().indexOf(q) !== -1
+            item.account.toLowerCase().indexOf(q) !== -1 ||
+            (item.notes && item.notes.toLowerCase().indexOf(q) !== -1)
           );
         });
       }
@@ -1781,7 +2118,7 @@ mypassword123</pre>
         row.className = 'vault-row';
         row.dataset.id = item.id;
 
-        // 1. Name Column
+        // 1. Name Column + Notes Arrow Trigger
         const serviceCell = document.createElement('div');
         serviceCell.className = 'service-cell';
 
@@ -1790,12 +2127,34 @@ mypassword123</pre>
         monogram.setAttribute('aria-hidden', 'true');
         monogram.textContent = getMonogram(item.name);
 
+        const nameGroup = document.createElement('div');
+        nameGroup.className = 'service-name-group';
+
         const serviceName = document.createElement('div');
         serviceName.className = 'service-name';
         serviceName.textContent = item.name;
 
+        const hasNotes = Boolean(item.notes && item.notes.trim() !== '');
+        const isNotesOpen = activeNotesItemId === item.id && !els.notesPopover.hidden;
+        const notesArrowBtn = document.createElement('button');
+        notesArrowBtn.type = 'button';
+        notesArrowBtn.className =
+          'notes-arrow-btn' + (hasNotes ? ' has-notes' : '') + (isNotesOpen ? ' is-open' : '');
+        notesArrowBtn.dataset.notesAnchorId = item.id;
+        notesArrowBtn.setAttribute('aria-label', hasNotes ? '檢視「' + item.name + '」補充資訊' : '開啟「' + item.name + '」補充資訊');
+        notesArrowBtn.setAttribute('aria-expanded', isNotesOpen ? 'true' : 'false');
+        notesArrowBtn.title = hasNotes ? '檢視補充資訊' : '補充資訊（點擊可新增）';
+        setButtonIcon(notesArrowBtn, 'chevronRight');
+        notesArrowBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleNotesPopover(item, notesArrowBtn);
+        });
+
+        nameGroup.appendChild(serviceName);
+        nameGroup.appendChild(notesArrowBtn);
+
         serviceCell.appendChild(monogram);
-        serviceCell.appendChild(serviceName);
+        serviceCell.appendChild(nameGroup);
         row.appendChild(serviceCell);
 
         // 2. Account Column
@@ -2040,6 +2399,7 @@ mypassword123</pre>
       }
 
       function openEntryModal(mode, item) {
+        closeNotesPopover();
         els.entryError.hidden = true;
         els.entryError.textContent = '';
         setFormPasswordVisibility(false);
@@ -2049,6 +2409,7 @@ mypassword123</pre>
           els.entryModalTitle.textContent = '編輯帳號';
           els.entrySubmitBtn.textContent = '儲存變更';
           els.fieldName.value = item.name;
+          els.fieldNotes.value = item.notes || '';
           els.fieldAccount.value = item.account;
           els.fieldPassword.value = item.password;
         } else {
@@ -2056,6 +2417,7 @@ mypassword123</pre>
           els.entryModalTitle.textContent = '新增帳號';
           els.entrySubmitBtn.textContent = '新增';
           els.fieldName.value = '';
+          els.fieldNotes.value = '';
           els.fieldAccount.value = '';
           els.fieldPassword.value = '';
         }
@@ -2070,15 +2432,32 @@ mypassword123</pre>
         els.entryModal.hidden = true;
         editingItemId = null;
         els.fieldName.value = '';
+        els.fieldNotes.value = '';
         els.fieldAccount.value = '';
         els.fieldPassword.value = '';
         els.entryError.hidden = true;
         setFormPasswordVisibility(false);
       }
 
+      function hasSeparatorLine(text) {
+        if (!text) return false;
+        const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+        const separatorPattern = /^[ \t]*-{2,}[ \t]*$/;
+        for (let i = 0; i < lines.length; i++) {
+          if (separatorPattern.test(lines[i])) return true;
+        }
+        return false;
+      }
+
+      function normalizeNotesValue(raw) {
+        const normalized = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        return normalized.trim() === '' ? '' : normalized;
+      }
+
       function handleEntrySubmit(event) {
         event.preventDefault();
         const name = els.fieldName.value.replace(/[\r\n]/g, '').trim();
+        const notes = normalizeNotesValue(els.fieldNotes.value);
         const account = els.fieldAccount.value.replace(/[\r\n]/g, '').trim();
         const password = els.fieldPassword.value.replace(/[\r\n]/g, '');
 
@@ -2086,6 +2465,13 @@ mypassword123</pre>
           els.entryError.textContent = '請輸入名稱（名稱為必填欄位）。';
           els.entryError.hidden = false;
           els.fieldName.focus();
+          return;
+        }
+
+        if (hasSeparatorLine(notes)) {
+          els.entryError.textContent = '補充資訊中不可包含僅由連續減號組成的行（例如 ---），以免影響 TXT 匯出格式。';
+          els.entryError.hidden = false;
+          els.fieldNotes.focus();
           return;
         }
 
@@ -2102,6 +2488,7 @@ mypassword123</pre>
               vaultItems[i] = {
                 id: editingItemId,
                 name: name,
+                notes: notes,
                 account: account,
                 password: password
               };
@@ -2116,6 +2503,7 @@ mypassword123</pre>
           vaultItems.push({
             id: generateItemId(),
             name: name,
+            notes: notes,
             account: account,
             password: password
           });
@@ -2144,6 +2532,10 @@ mypassword123</pre>
         if (!deletingItemId) {
           closeDeleteModal();
           return;
+        }
+
+        if (activeNotesItemId === deletingItemId) {
+          closeNotesPopover();
         }
 
         let removedName = '';
@@ -2225,12 +2617,14 @@ mypassword123</pre>
           return {
             id: generateItemId(),
             name: entry.name,
+            notes: entry.notes || '',
             account: entry.account,
             password: entry.password
           };
         });
 
         if (mode === 'replace') {
+          closeNotesPopover();
           revealedIds.clear();
           clearAllCopyTimers();
           vaultItems = newEntries;
@@ -2267,6 +2661,205 @@ mypassword123</pre>
         els.errorModal.hidden = true;
       }
 
+      // Notes Popover (View, Copy, Toggle Edit Mode)
+      function getActiveNotesItem() {
+        if (!activeNotesItemId) return null;
+        for (let i = 0; i < vaultItems.length; i++) {
+          if (vaultItems[i].id === activeNotesItemId) {
+            return vaultItems[i];
+          }
+        }
+        return null;
+      }
+
+      function updateNotesAnchorStates() {
+        const anchors = els.vaultList.querySelectorAll('[data-notes-anchor-id]');
+        for (let i = 0; i < anchors.length; i++) {
+          const btn = anchors[i];
+          const isOpen = !els.notesPopover.hidden && btn.dataset.notesAnchorId === activeNotesItemId;
+          btn.classList.toggle('is-open', isOpen);
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+      }
+
+      function positionNotesPopover(anchorEl) {
+        if (!anchorEl || els.notesPopover.hidden) return;
+        const rect = anchorEl.getBoundingClientRect();
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const popW = els.notesPopover.offsetWidth || 344;
+        const popH = els.notesPopover.offsetHeight || 220;
+
+        let left = rect.right + 10;
+        let top = rect.top - 10;
+
+        // If insufficient space to the right of the arrow, place neatly below the arrow
+        if (left + popW > vw - 12) {
+          left = Math.max(12, Math.min(rect.left - 8, vw - popW - 12));
+          top = rect.bottom + 8;
+        }
+
+        if (top + popH > vh - 12) {
+          top = Math.max(12, vh - popH - 12);
+        }
+        if (top < 12) {
+          top = 12;
+        }
+
+        els.notesPopover.style.left = Math.round(left) + 'px';
+        els.notesPopover.style.top = Math.round(top) + 'px';
+      }
+
+      function setNotesModeBtnLabel(isEdit) {
+        while (els.notesModeBtn.firstChild) {
+          els.notesModeBtn.removeChild(els.notesModeBtn.firstChild);
+        }
+        els.notesModeBtn.appendChild(createSvgIcon(isEdit ? ICON_DEFS.eye : ICON_DEFS.edit));
+        const span = document.createElement('span');
+        span.textContent = isEdit ? '檢視' : '編輯';
+        els.notesModeBtn.appendChild(span);
+        els.notesModeBtn.classList.toggle('is-active', isEdit);
+        els.notesModeBtn.title = isEdit ? '切換檢視模式' : '切換編輯模式';
+        els.notesModeBtn.setAttribute('aria-label', isEdit ? '切換檢視模式' : '切換編輯模式');
+      }
+
+      function setNotesCopyVisual(copied) {
+        while (els.notesCopyBtn.firstChild) {
+          els.notesCopyBtn.removeChild(els.notesCopyBtn.firstChild);
+        }
+        els.notesCopyBtn.appendChild(createSvgIcon(copied ? ICON_DEFS.check : ICON_DEFS.copy));
+        const span = document.createElement('span');
+        span.textContent = copied ? '已複製' : '複製';
+        els.notesCopyBtn.appendChild(span);
+        els.notesCopyBtn.classList.toggle('is-copied', copied);
+      }
+
+      function renderNotesPopoverContent() {
+        const item = getActiveNotesItem();
+        if (!item) {
+          closeNotesPopover();
+          return;
+        }
+
+        els.notesPopoverSub.textContent = item.name;
+        els.notesEditError.hidden = true;
+        els.notesEditError.textContent = '';
+
+        if (notesEditMode) {
+          els.notesViewPane.hidden = true;
+          els.notesEditPane.hidden = false;
+          els.notesEditTextarea.value = item.notes || '';
+          setNotesModeBtnLabel(true);
+        } else {
+          els.notesEditPane.hidden = true;
+          els.notesViewPane.hidden = false;
+          const hasContent = Boolean(item.notes && item.notes.length > 0);
+          els.notesViewText.hidden = !hasContent;
+          els.notesViewText.textContent = item.notes || '';
+          els.notesEmptyHint.hidden = hasContent;
+          setNotesModeBtnLabel(false);
+        }
+      }
+
+      function toggleNotesPopover(item, anchorEl) {
+        if (!els.notesPopover.hidden && activeNotesItemId === item.id) {
+          closeNotesPopover();
+          return;
+        }
+
+        activeNotesItemId = item.id;
+        notesEditMode = false;
+        if (notesCopyTimer) {
+          window.clearTimeout(notesCopyTimer);
+          notesCopyTimer = null;
+        }
+        setNotesCopyVisual(false);
+
+        renderNotesPopoverContent();
+        els.notesPopover.hidden = false;
+        positionNotesPopover(anchorEl);
+        updateNotesAnchorStates();
+      }
+
+      function closeNotesPopover() {
+        if (els.notesPopover.hidden) return;
+        els.notesPopover.hidden = true;
+        activeNotesItemId = null;
+        notesEditMode = false;
+        els.notesEditTextarea.value = '';
+        els.notesEditError.hidden = true;
+        if (notesCopyTimer) {
+          window.clearTimeout(notesCopyTimer);
+          notesCopyTimer = null;
+        }
+        setNotesCopyVisual(false);
+        updateNotesAnchorStates();
+      }
+
+      function toggleNotesEditMode() {
+        const item = getActiveNotesItem();
+        if (!item) return;
+        notesEditMode = !notesEditMode;
+        renderNotesPopoverContent();
+        const anchor = els.vaultList.querySelector('[data-notes-anchor-id="' + item.id + '"]');
+        positionNotesPopover(anchor);
+        if (notesEditMode) {
+          window.setTimeout(function () {
+            els.notesEditTextarea.focus();
+            const len = els.notesEditTextarea.value.length;
+            els.notesEditTextarea.setSelectionRange(len, len);
+          }, 15);
+        }
+      }
+
+      function saveNotesFromPopover() {
+        const item = getActiveNotesItem();
+        if (!item) return;
+        const newNotes = normalizeNotesValue(els.notesEditTextarea.value);
+
+        if (hasSeparatorLine(newNotes)) {
+          els.notesEditError.textContent = '不可包含僅由連續減號組成的行（例如 ---），以免影響 TXT 匯出。';
+          els.notesEditError.hidden = false;
+          els.notesEditTextarea.focus();
+          return;
+        }
+
+        item.notes = newNotes;
+        notesEditMode = false;
+        render();
+        renderNotesPopoverContent();
+        const anchor = els.vaultList.querySelector('[data-notes-anchor-id="' + item.id + '"]');
+        positionNotesPopover(anchor);
+        updateNotesAnchorStates();
+        showToast('已更新「' + item.name + '」的補充資訊', 'success');
+      }
+
+      function copyNotesFromPopover() {
+        const item = getActiveNotesItem();
+        if (!item) return;
+        const value = notesEditMode ? els.notesEditTextarea.value : (item.notes || '');
+        if (!value) {
+          showToast('補充資訊為空', 'warning');
+          return;
+        }
+
+        writeClipboard(value).then(function (ok) {
+          if (!ok) {
+            showToast('無法寫入剪貼簿，請手動選取文字複製', 'error');
+            return;
+          }
+          if (notesCopyTimer) {
+            window.clearTimeout(notesCopyTimer);
+          }
+          setNotesCopyVisual(true);
+          notesCopyTimer = window.setTimeout(function () {
+            notesCopyTimer = null;
+            setNotesCopyVisual(false);
+          }, 1500);
+          showToast('已複製「' + item.name + '」的補充資訊', 'success');
+        });
+      }
+
       // Export TXT
       function exportTxt() {
         if (vaultItems.length === 0) {
@@ -2275,7 +2868,16 @@ mypassword123</pre>
         }
 
         const blocks = vaultItems.map(function (item) {
-          return [item.name, item.account || '', item.password].join('\r\n');
+          const lines = [item.name];
+          if (item.notes && item.notes.length > 0) {
+            const noteLines = item.notes.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+            for (let i = 0; i < noteLines.length; i++) {
+              lines.push(noteLines[i]);
+            }
+          }
+          lines.push(item.account || '');
+          lines.push(item.password);
+          return lines.join('\r\n');
         });
         const txtContent = blocks.join('\r\n---\r\n') + '\r\n';
 
@@ -2351,6 +2953,8 @@ mypassword123</pre>
 
         const cFieldName = clone.querySelector('#field-name');
         if (cFieldName) cFieldName.removeAttribute('value');
+        const cFieldNotes = clone.querySelector('#field-notes');
+        if (cFieldNotes) cFieldNotes.textContent = '';
         const cFieldAccount = clone.querySelector('#field-account');
         if (cFieldAccount) cFieldAccount.removeAttribute('value');
         const cFieldPassword = clone.querySelector('#field-password');
@@ -2358,6 +2962,21 @@ mypassword123</pre>
           cFieldPassword.removeAttribute('value');
           cFieldPassword.setAttribute('type', 'password');
         }
+
+        const cNotesView = clone.querySelector('#notes-view-text');
+        if (cNotesView) cNotesView.textContent = '';
+        const cNotesTextarea = clone.querySelector('#notes-edit-textarea');
+        if (cNotesTextarea) cNotesTextarea.textContent = '';
+        const cNotesSub = clone.querySelector('#notes-popover-sub');
+        if (cNotesSub) cNotesSub.textContent = '';
+        const cNotesErr = clone.querySelector('#notes-edit-error');
+        if (cNotesErr) {
+          cNotesErr.textContent = '';
+          cNotesErr.setAttribute('hidden', '');
+        }
+        setHidden('#notes-popover', true);
+        setHidden('#notes-edit-pane', true);
+        setHidden('#notes-view-pane', false);
 
         const cVaultCard = clone.querySelector('#vault-card');
         if (cVaultCard) cVaultCard.classList.remove('is-dragover');
@@ -2487,7 +3106,56 @@ mypassword123</pre>
         if (e.target === els.errorModal) closeErrorModal();
       });
 
-      // Global Escape handler for modals
+      // Notes Popover events
+      els.notesCloseBtn.addEventListener('click', closeNotesPopover);
+      els.notesModeBtn.addEventListener('click', toggleNotesEditMode);
+      els.notesCopyBtn.addEventListener('click', copyNotesFromPopover);
+      els.notesEditCancelBtn.addEventListener('click', function () {
+        notesEditMode = false;
+        renderNotesPopoverContent();
+        const item = getActiveNotesItem();
+        if (item) {
+          const anchor = els.vaultList.querySelector('[data-notes-anchor-id="' + item.id + '"]');
+          positionNotesPopover(anchor);
+        }
+      });
+      els.notesEditSaveBtn.addEventListener('click', saveNotesFromPopover);
+      els.notesEditTextarea.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          saveNotesFromPopover();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (els.notesPopover.hidden) return;
+        if (els.notesPopover.contains(e.target)) return;
+        const anchorClicked = e.target.closest && e.target.closest('[data-notes-anchor-id]');
+        if (anchorClicked) return;
+        closeNotesPopover();
+      });
+
+      window.addEventListener('resize', function () {
+        if (els.notesPopover.hidden || !activeNotesItemId) return;
+        const anchor = els.vaultList.querySelector('[data-notes-anchor-id="' + activeNotesItemId + '"]');
+        if (anchor) {
+          positionNotesPopover(anchor);
+        } else {
+          closeNotesPopover();
+        }
+      });
+
+      window.addEventListener('scroll', function () {
+        if (els.notesPopover.hidden || !activeNotesItemId) return;
+        const anchor = els.vaultList.querySelector('[data-notes-anchor-id="' + activeNotesItemId + '"]');
+        if (anchor) {
+          positionNotesPopover(anchor);
+        } else {
+          closeNotesPopover();
+        }
+      }, true);
+
+      // Global Escape handler for modals & popover
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
         if (!els.entryModal.hidden) {
@@ -2498,6 +3166,8 @@ mypassword123</pre>
           closeImportModeModal();
         } else if (!els.errorModal.hidden) {
           closeErrorModal();
+        } else if (!els.notesPopover.hidden) {
+          closeNotesPopover();
         }
       });
 
